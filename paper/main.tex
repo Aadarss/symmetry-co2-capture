@@ -1,0 +1,488 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,tabularx,xcolor,hyperref}
+\usepackage{newtxtext,newtxmath}
+
+\definecolor{instructorred}{RGB}{160,0,0}
+\newif\ifguidance
+\guidancefalse % Change to \guidancefalse for the final submission.
+
+\newcommand{\guide}[1]
+{\ifguidance\par\smallskip\noindent{\color{instructorred}\small\textbf{Instructor guidance:} #1}\par\smallskip\fi}
+% use these commands for the species
+\newcommand{\CO}{\ensuremath{\mathrm{CO_2}}}
+\newcommand{\NN}{\ensuremath{\mathrm{N_2}}}
+\newcommand{\CH}{\ensuremath{\mathrm{CH_4}}}
+
+\title{Influence of Molecular Symmetry on
+Electrostatic Interaction Energies in Carbon Capture Materials}
+
+\author{Aadarsh Yadav\\University of Southern Mississippi}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+
+\guide{Develop this document into a concise scientific article. The red text provides guidance, not manuscript content. Derive, predict, calculate and interpret independently. Define every symbol, justify every approximation, and cite the sources of your physical parameters. Ask questions whenever the physics is unclear. Feel free to modify as you like.}
+
+\begin{abstract}
+\guide{Write this last. State the scientific question, physical model, methodology, principal quantitative findings and conclusion.}
+Porous carbon-capture materials often hold \CO\ more strongly than \NN\ or \CH\ at exposed metal cations, although none of these molecules has a dipole moment. We ask how the symmetry of the molecule and of the binding site decides which electrostatic interactions are possible, and which site prefers \CO\ the most. The molecules are rigid point-charge models from the literature (TraPPE \CO\ and \NN, OPLS-AA \CH). The sites are one positive ion, the midpoint between two ions, and the centre of a cube of eight ions, with every ion at the same distance $d$ from the molecule. Using the multipole expansion and symmetry, we predict which interactions survive at each site and how they fall off with distance, and we test these predictions against exact Coulomb sums. All predicted decay laws ($d^{-3}$, $d^{-4}$, $d^{-5}$) are found. At $d=3.5$~\AA\ the two-ion site is the most selective for \CO\ over \CH\ (energy difference $0.70$~eV, ratio 105), because its inversion symmetry makes the two ions add for \CO\ but cancel for the octupole of \CH. The cube allows only hexadecapole interactions, yet still holds \CO\ ten times more strongly than \CH. The dipole--quadrupole formula is accurate to $(z_0/d)^2$ for linear molecules but gives zero wherever symmetry removes its terms. Symmetry decides which interactions exist and how they scale with distance; the charges decide how strong they are.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+\guide{What is molecular selectivity? Why might molecular shape and the geometry of a binding site matter? Introduce the comparison of \CO, \NN\ and \CH. Formulate a specific scientific question and explain its connection to electrostatics. Distinguish your hypothesis from your eventual findings.}
+
+Removing \CO\ from gas mixtures is a central step of carbon capture: from power-plant flue gas, which is mostly \NN, and from natural gas or biogas, which is mostly \CH~\cite{sumida2012}. Porous solids such as zeolites and metal--organic frameworks (MOFs) separate these gases by adsorption, and many of them expose metal cations on their pore walls, where \CO\ is held more strongly than \NN\ or \CH~\cite{sumida2012}. A material's preference for adsorbing one gas over another from a mixture is called its \emph{molecular selectivity}. Measured selectivity depends on temperature, pressure and every interaction in the system (Sec.~\ref{sec:limitations}). This article studies the part that electrostatics can explain: the interaction energy $U$ of one rigid molecule with an idealised site made of positive point ions. The difference $\Delta U$ between two molecules at the same site measures the site's electrostatic preference.
+
+At first sight there is a puzzle: all three molecules are neutral and none has a dipole moment, so why should a cation attract them? The reason is that a neutral molecule still has positive and negative regions. In \CO\ the two oxygens are negative and the carbon between them is positive, so a cation near one end is closer to a negative oxygen than to the positive carbon, and attraction wins. Such arrangements of charge are described by the \emph{multipole moments}: the dipole, quadrupole, octupole and so on~\cite{griffiths2017,jackson1999}.
+
+Symmetry decides which of these moments can exist. By Neumann's principle, a property of an object must be unchanged by every symmetry operation of that object~\cite{nye1985}, and this forces many moments to be exactly zero. The same principle applied to the binding site decides whether the electric field, its gradient and its higher derivatives can be nonzero where the molecule sits. A molecular moment interacts only with the matching derivative of the site's potential, so an interaction exists only if \emph{both} symmetries allow it. The scientific question is therefore:
+\begin{quote}
+\emph{How do the symmetries of a gas molecule and of an electrostatic binding site determine which multipole interactions are allowed, and how strongly an idealised site prefers \CO\ over \NN\ and \CH?}
+\end{quote}
+The specific test, set in the proposal before any calculation, is whether a site midway between two equal ions, where the field cancels but its gradient does not, is more selective for \CO\ than a single ion. The proposal predicted that (H1) \CO\ binds most strongly at every site, because it has the largest quadrupole moment; (H2) the two-ion site favours \CO\ over \CH\ the most; and (H3) a highly symmetric cubic site barely tells the gases apart. These are predictions, not findings; Section~\ref{sec:results} tests them.
+
+
+\section{Physical Picture and Model}
+\label{sec:model}
+
+\subsection{Molecular geometry and charge distribution}
+\label{subsec:mol-geom}
+\guide{Draw the three molecules, define their coordinate systems, identify their point groups ($D_{\infty h}$, $D_{\infty h}$ and $T_d$), and specify all atomic positions and partial charges. Explain the fixed-charge approximation. Choose and justify physically meaningful, neutral charge models for all three molecules. You may use \href{https://www.moldraw.com}{MolDraw}
+to visualize the molecular geometries.}
+
+\paragraph{Fixed-charge approximation.} Each molecule is modelled as a few point charges $q_n$ (called partial charges) at fixed positions $\bm r_n$, measured from the molecular centre, which is the origin of a frame $(x,y,z)$ attached to the molecule. Partial charges are not measured directly; they are chosen so that the model reproduces measured properties of the real molecule. In the fixed-charge approximation they do not move or change when the molecule comes near an ion: the molecule is neither polarised nor deformed (Sec.~\ref{sec:limitations}).
+
+\paragraph{Charge models.} A suitable model must be neutral, have the molecule's symmetry, come from a published source, and reproduce the molecule's lowest nonzero moment, which controls the long-range interaction. The models of Table~\ref{tab:models} and Fig.~\ref{fig:molecules} meet these conditions:
+\begin{itemize}
+\item \CO\ (TraPPE~\cite{potoff2001trappe}): $-0.35e$ on each oxygen and $+0.70e$ on the carbon, with a C--O distance of $1.160$~\AA.
+\item \NN\ (TraPPE~\cite{potoff2001trappe}): $-0.482e$ on each nitrogen at $\pm0.550$~\AA, and $+0.964e$ at the bond centre, where there is no atom. Without this extra charge, two identical atoms could not be neutral and still have a quadrupole.
+\item \CH\ (OPLS-AA~\cite{jorgensen1996oplsaa,gromacs_oplsaa}): $-0.24e$ on the carbon and $+0.06e$ on each hydrogen, with a C--H distance of $1.09$~\AA. The hydrogens sit at alternate corners of a cube of half-edge $a=1.09/\sqrt3=0.6293$~\AA. The single-site TraPPE methane~\cite{martin1998trappe} carries no charge and would give zero energy, so it was not used.
+\end{itemize}
+The \CO\ and \NN\ quadrupoles agree with measured values~\cite{graham1998quadrupole} to within 6\% and 0.5\% (Table~\ref{tab:moments}). The methane octupole is two to three times smaller than the reference values~\cite{mitxelena2016}; since every methane energy is proportional to $q_{\mathrm H}$, Section~\ref{sec:limitations} checks what a larger octupole would change.
+
+\paragraph{Point groups.} The set of rotations, reflections and inversions that leave a molecule unchanged is its point group~\cite{cotton1990}. The linear molecules lie along $z$. Their group, $D_{\infty h}$, contains rotations by any angle about $z$, $180^\circ$ rotations about any axis perpendicular to $z$, the mirror plane $z=0$, and the inversion $\bm r\to-\bm r$, which swaps the two ends. Methane's group, $T_d$, contains $120^\circ$ rotations ($C_3$) about each of the four C--H bonds and $180^\circ$ rotations ($C_2$) about the $x$, $y$ and $z$ axes, together with reflections. It has no inversion: inverting methane would move each hydrogen onto an empty corner of the cube.
+
+\begin{table}[!htbp]
+\centering
+\caption{Charge models (lengths in \AA, charges in units of the proton charge $e$). Every model is neutral. For methane $a=1.09/\sqrt3=0.6293$~\AA.}
+\label{tab:models}
+\begin{tabular}{llcr}
+\toprule
+Molecule (model) & Site & Position $(x,y,z)$ & Charge \\
+\midrule
+\CO\ (TraPPE~\cite{potoff2001trappe}) & O & $(0,0,\pm1.160)$ & $-0.350$ \\
+ & C & $(0,0,0)$ & $+0.700$ \\
+\NN\ (TraPPE~\cite{potoff2001trappe}) & N & $(0,0,\pm0.550)$ & $-0.482$ \\
+ & centre (no atom) & $(0,0,0)$ & $+0.964$ \\
+\CH\ (OPLS-AA~\cite{jorgensen1996oplsaa}) & C & $(0,0,0)$ & $-0.240$ \\
+ & H & $(a,a,a)$, $(a,-a,-a)$, $(-a,a,-a)$, $(-a,-a,a)$ & $+0.060$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_molecules.pdf}
+\caption{The three charge models in their molecule-fixed frames. Red marks negative and blue positive charge. (a) \CO\ and (b) \NN\ lie along $z$; the $+0.964e$ charge of \NN\ sits at the bond centre, on no atom. (c) \CH: the hydrogens occupy alternate corners of a cube (dashed) centred on the carbon.}
+\label{fig:molecules}
+\end{figure}
+
+\subsection{Electrostatic binding sites}
+\label{subsec:electro-bind}
+\guide{Draw and define three idealized sites: one positive ion, two equal positive ions with the molecule at their midpoint, and a symmetric cubic cage with equal positive charges at its eight vertices. Define the distance parameter and molecular orientation for each geometry. State how distances are compared between sites. Avoid overlapping point charges.}
+
+A binding site is a set of point ions of charge $s_a=+e$ (like Na$^+$) at positions $\bm R_a$, with the molecular centre at the origin (Fig.~\ref{fig:sites}):
+\begin{enumerate}
+\item \emph{one ion} at $(0,0,d)$; point group $C_{\infty v}$, which has no inversion;
+\item \emph{two ions} at $(0,0,\pm d)$, with the molecule at their midpoint; point group $D_{\infty h}$, which contains the inversion;
+\item a \emph{cubic cage} of eight ions at $(\pm s,\pm s,\pm s)$, with $s=d/\sqrt3$ and the molecule at its centre; point group $O_h$, which contains the inversion and every operation of $T_d$.
+\end{enumerate}
+
+\paragraph{Distance and orientation.} Every ion is the same distance $d$ from the molecular centre, so the sites are compared at equal $d$ and differ only in the number and arrangement of their ions. Unless stated otherwise, $d=3.5$~\AA, the \CO--Na$^+$ distance used in the proposal. A linear molecule starts along $z$ and is turned by an angle $\theta$ about the axis $\hat{\bm u}=(-1,1,0)/\sqrt2$, so that its axis points along
+\begin{equation}
+\hat{\bm n}(\theta)=\Big(\frac{\sin\theta}{\sqrt2},\frac{\sin\theta}{\sqrt2},\cos\theta\Big).
+\label{eq:axis}
+\end{equation}
+At the one- and two-ion sites, $\theta=0$ is \emph{end-on} (pointing at the ion) and $\theta=90^\circ$ is \emph{side-on}. In the cube, $\theta=0$, $54.74^\circ$ and $90^\circ$ point at the centre of a face, at a corner (a body diagonal) and at the middle of an edge. Methane is turned about the same axis by an angle $\varphi$, chosen so that $\varphi=0$ and $109.47^\circ$ are \emph{vertex-on} (a C--H bond points at the ion along $+z$), $\varphi=54.74^\circ$ is \emph{edge-on} and $\varphi=180^\circ$ is \emph{face-on}. The scans use $3\le d\le10$~\AA, so the closest distance between a molecular charge and an ion, $d-1.16$~\AA\ for an oxygen of \CO\ pointing at an ion, is at least $1.84$~\AA\ and no charges overlap.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_sites.pdf}
+\caption{The three binding sites. Purple spheres are $+e$ ions and the black dot is the molecular centre; every ion is at distance $d$ from it. (a) One ion; the brown rod shows a linear molecule along $\hat{\bm n}(\theta)$, rotated by $\theta$ about the dotted axis $\hat{\bm u}=(-1,1,0)/\sqrt2$. (b) Two ions with the molecule at their midpoint. (c) Cubic cage of eight ions with half-edge $s=d/\sqrt3$.}
+\label{fig:sites}
+\end{figure}
+
+
+\section{Theoretical Formalism}
+\label{sec:theo-form}
+
+The theory is built in three steps: the exact interaction energy, its multipole expansion, and the predictions of symmetry.
+
+\subsection{Electrostatic potential and interaction energy}
+\label{subsec:elec-pot-int-energy}
+
+\guide{Starting from Coulomb's law and superposition, derive the potential of the site and the interaction energy of a molecule with it. Distinguish interaction energy from the internal electrostatic energies of the molecule and site.}
+
+Coulomb's law gives the force on a charge $q$ at $\bm r$ due to a charge $s$ at $\bm R$ as $\bm F=kqs\,(\bm r-\bm R)/|\bm r-\bm R|^3$, with $k=1/4\pi\varepsilon_0$. Writing $\bm F=q\bm E$ and $\bm E=-\nabla V$ defines the field and the potential, $V=ks/|\bm r-\bm R|$. Potentials of several charges add (superposition)~\cite[Ch.~2]{griffiths2017}, so the potential of the site is
+\begin{equation}
+V(\bm r)=k\sum_{a}\frac{s_a}{|\bm r-\bm R_a|}.
+\label{eq:V}
+\end{equation}
+The energy of a set of point charges $Q_i$ is the work needed to bring them together from infinity, $W=\frac12\sum_{i\neq j}kQ_iQ_j/|\bm r_i-\bm r_j|$~\cite[Sec.~2.4]{griffiths2017}, where the $\frac12$ removes the double counting of each pair. Every pair of charges is either inside the molecule, inside the site, or one of each, so
+\begin{equation}
+W=W_{\mathrm{mol}}+W_{\mathrm{site}}+U,
+\label{eq:Wsplit}
+\end{equation}
+where the \emph{interaction energy}
+\begin{equation}
+U=k\sum_{n}\sum_{a}\frac{q_ns_a}{|\bm r_n-\bm R_a|}=\sum_{n}q_nV(\bm r_n)
+\label{eq:U}
+\end{equation}
+contains every molecule--ion pair once: each molecular charge times the site's potential at its position. $W_{\mathrm{mol}}$ and $W_{\mathrm{site}}$ are \emph{internal} energies. The molecule and the site are rigid, so these never change when the molecule moves or turns. Only $U$ changes, so forces, torques and preferred orientations all come from $U$. A negative $U$ means attraction and a positive $U$ repulsion. Section~\ref{sec:results} evaluates Eq.~\eqref{eq:U} exactly.
+
+\paragraph{Units.} Lengths are in \AA, charges in units of $e$ and energies in eV. Then $ke^2=14.3996$~eV\,\AA~\cite{codata2018}, so two charges $q_1e$ and $q_2e$ a distance $r$ apart contribute $14.3996\,q_1q_2/r$~eV, with $r$ in \AA.
+
+\subsection{Multipole expansion}
+\label{subsec:mult-exp}
+
+\guide{Taylor-expand the external potential about the molecular center. Derive the monopole, dipole and quadrupole contributions. Define your quadrupole convention explicitly. Explain why the trace term can be removed in a charge-free neighborhood of the molecular center. Establish the conditions for convergence.}
+
+Equation~\eqref{eq:U} is exact, but it does not show \emph{why} one molecule binds more strongly than another. Because the molecule is small compared with $d$, the site's potential changes only slowly across it, and we can Taylor-expand it about the molecular centre. Writing $\bm r=(x_1,x_2,x_3)$, $\partial_i=\partial/\partial x_i$ and summing over repeated indices,
+\begin{equation}
+V(\bm r)=V(\bm 0)+x_i\,\partial_iV+\frac12\,x_ix_j\,\partial_i\partial_jV+\cdots,
+\label{eq:taylor}
+\end{equation}
+with the derivatives taken at $\bm r=\bm 0$. We insert this into Eq.~\eqref{eq:U}, use $\partial_iV=-E_i$ and $\partial_i\partial_jV=-\partial_iE_j$, and write $x_{n,i}$ for the $i$-th coordinate of charge $n$:
+\begin{equation}
+U=q_{\mathrm{tot}}V(\bm 0)-\bm p\cdot\bm E(\bm 0)-\frac12\Big(\sum_nq_nx_{n,i}x_{n,j}\Big)\partial_iE_j(\bm 0)+\cdots.
+\label{eq:Uexpanded}
+\end{equation}
+Here $q_{\mathrm{tot}}=\sum_nq_n$ is the net charge and $\bm p=\sum_nq_n\bm r_n$ the dipole moment. The net charge feels the potential, the dipole feels the field, and the second moment of the charges feels the field gradient (how the field changes across the molecule); this last term is the quadrupole term.
+
+\paragraph{Quadrupole convention.} We use Jackson's quadrupole~\cite[Sec.~4.2]{jackson1999},
+\begin{equation}
+Q_{ij}=\sum_nq_n\big(3x_{n,i}x_{n,j}-r_n^2\delta_{ij}\big),
+\label{eq:Q}
+\end{equation}
+which is symmetric and traceless ($Q_{ii}=0$). Tables of measured values give Buckingham's quadrupole, which is half of ours, $\Theta=Q/2$~\cite{buckingham1959}.
+
+\paragraph{Removing the trace.} Solving Eq.~\eqref{eq:Q} for the second moment gives $\sum_nq_nx_{n,i}x_{n,j}=\frac13\big[Q_{ij}+\delta_{ij}\sum_nq_nr_n^2\big]$, so the quadrupole term splits into two pieces:
+\begin{equation}
+\frac12\sum_nq_nx_{n,i}x_{n,j}\,\partial_iE_j=\frac16\,Q_{ij}\,\partial_iE_j+\frac16\Big(\sum_nq_nr_n^2\Big)\nabla\!\cdot\!\bm E.
+\label{eq:trace}
+\end{equation}
+The second piece contains $\delta_{ij}\partial_iE_j=\nabla\cdot\bm E$, which by Gauss's law equals $\rho/\varepsilon_0$. All ions are a distance $d$ away, so there is no charge near the molecular centre, and this piece vanishes. For a neutral molecule we are left with
+\begin{equation}
+U\approx-\bm p\cdot\bm E(\bm 0)-\frac16\sum_{i,j}Q_{ij}\,\frac{\partial E_j}{\partial x_i}\bigg|_{\bm 0}.
+\label{eq:Umult}
+\end{equation}
+
+\paragraph{Convergence.} Expanding $1/|\bm r-\bm R|$ in Legendre polynomials $P_l$~\cite[Sec.~3.4]{griffiths2017} turns Eq.~\eqref{eq:U} into
+\begin{equation}
+U=k\sum_{l=0}^{\infty}\sum_{n}\sum_{a}q_ns_a\,\frac{r_n^{\,l}}{R_a^{\,l+1}}\,P_l(\cos\gamma_{na})\equiv\sum_{l}U_l,
+\label{eq:legendre}
+\end{equation}
+where $\gamma_{na}$ is the angle between $\bm r_n$ and $\bm R_a$. Since $|P_l|\le1$, the term of order $l$ is bounded by a constant times $(r_{\max}/d)^l$, where $r_{\max}$ is the largest distance of a molecular charge from the centre. The series therefore converges when every molecular charge is closer to the centre than every ion. Here $r_{\max}\le1.16$~\AA, so for $d\ge3$~\AA\ the ratio is at most $0.39$. The term $U_l$ couples the molecule's $2^l$-pole moment ($l=1$ dipole, 2 quadrupole, 3 octupole, 4 hexadecapole) to the $l$-th derivatives of $V$, and since every ion is at distance $d$,
+\begin{equation}
+U_l\propto d^{-(l+1)}.
+\label{eq:scaling}
+\end{equation}
+Equation~\eqref{eq:Umult} contains the terms $l=1$ and $l=2$.
+
+\guide{This is the neutral-molecule expression using a traceless quadrupole tensor in a charge-free region. Derive it rather than quoting it. If the displayed terms vanish, investigate the relevance of higher-order terms.}
+
+\paragraph{Higher-order terms.} If the molecule has no dipole and no quadrupole, or the site has no field and no gradient at the centre, Eq.~\eqref{eq:Umult} gives zero, but the full series does not. The octupole term ($l=3$, falling as $d^{-4}$) and the hexadecapole term ($l=4$, falling as $d^{-5}$) remain. The \emph{leading} term at a site is the lowest $l$ for which both the molecular moment and the site's $l$-th derivatives are nonzero, and it decides how $U$ falls off with $d$.
+
+\subsection{Symmetry-Based Predictions}
+\label{subsec:sym-pred}
+
+\subsubsection{Molecular symmetry}
+\label{subsec:mol-sym}
+
+\guide{Calculate the dipole vector and quadrupole tensor for each molecule. Use symmetry to explain which components must vanish and which are allowed. Does an allowed multipole necessarily have a nonzero value? What can symmetry tell us about its magnitude?}
+
+A symmetry operation maps the molecule onto itself, each charge onto an equal charge, and can be written as an orthogonal $3\times3$ matrix $g$. The moments are sums over the charges, so they cannot change:
+\begin{equation}
+\bm p=g\,\bm p,\qquad Q=g\,Q\,g^{\mathsf T}
+\label{eq:neumann}
+\end{equation}
+for every $g$ in the point group (Neumann's principle~\cite{nye1985}). In practice: \emph{if a symmetry operation turns a component into minus itself, that component is zero.}
+
+\paragraph{Linear molecules ($D_{\infty h}$).} Inversion turns $\bm p$ into $-\bm p$, so $\bm p=0$; the same holds for every moment built from an odd number of coordinates, including the octupole. The quadrupole is allowed. A $180^\circ$ rotation about $z$ flips the signs of $x$ and $y$, so $Q_{xz}=Q_{yz}=0$; a $90^\circ$ rotation turns $x$ into $y$, so $Q_{xx}=Q_{yy}$ and $Q_{xy}=0$. Since $Q$ is traceless,
+\begin{equation}
+Q=Q_{zz}\,\mathrm{diag}\big(-\tfrac12,-\tfrac12,1\big),\qquad Q_{zz}=2\sum_nq_nz_n^2,
+\label{eq:Qlinear}
+\end{equation}
+a single independent number.
+
+\paragraph{Methane ($T_d$).} To be unchanged by the $C_3$ rotations, a nonzero dipole would have to point along all four C--H bonds at once, so $\bm p=0$. Each $C_2$ rotation about $x$, $y$ or $z$ flips the signs of the other two coordinates, so every off-diagonal $Q_{ij}$ vanishes. The $C_3$ rotation about $(1,1,1)$ moves $x\to y\to z\to x$, so $Q_{xx}=Q_{yy}=Q_{zz}$, and since the trace is zero, all three vanish. The first moment that survives is the octupole, with a single component $O_{xyz}=\sum_nq_nx_ny_nz_n$.
+
+\paragraph{Calculated moments.} For the models of Table~\ref{tab:models}, in e\,\AA$^2$,
+\begin{equation*}
+Q^{\CO}=\mathrm{diag}(0.942,\,0.942,\,-1.884),\qquad Q^{\NN}=\mathrm{diag}(0.292,\,0.292,\,-0.583),\qquad Q^{\CH}=0,
+\end{equation*}
+with $\bm p=0$ for all three. For a linear model with end charges $q_e$ at $z=\pm z_0$, Eq.~\eqref{eq:Qlinear} gives $Q_{zz}=4q_ez_0^2$. Methane's octupole is $O_{xyz}=4q_{\mathrm H}a^3=0.0598$~e\,\AA$^3$. The linear molecules also have a hexadecapole moment, $H=\sum_nq_nz_n^4=2q_ez_0^4$, which matters in the cube. Every component that symmetry forbids is zero, and every allowed one is nonzero (Table~\ref{tab:moments}).
+
+\paragraph{What symmetry does not tell us.} An allowed moment need not be nonzero. Charges $q_1$ at $z=\pm z_1$ and $q_2$ at $z=\pm z_2$, with $-2(q_1+q_2)$ at the centre, have $D_{\infty h}$ symmetry, yet $Q_{zz}=4(q_1z_1^2+q_2z_2^2)$ vanishes when $q_1z_1^2=-q_2z_2^2$. Symmetry fixes how many independent components a moment has and the ratios between them, and therefore how the energy depends on orientation. It does not fix their size or sign, which come from the charges (Sec.~\ref{subsec:sym-results}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Multipole moments of the charge models, about the molecular centre. The measured quadrupoles~\cite{graham1998quadrupole} are converted from Buckingham's $\Theta$ to our $Q=2\Theta$, using $1$~e\,\AA$^2=1.602\times10^{-39}$~C\,m$^2$.}
+\label{tab:moments}
+\begin{tabular}{lccc}
+\toprule
+ & \CO & \NN & \CH \\
+\midrule
+Point group & $D_{\infty h}$ & $D_{\infty h}$ & $T_d$ \\
+Net charge and dipole $\bm p$ & 0 & 0 & 0 \\
+Quadrupole $Q_{zz}$, model (e\,\AA$^2$) & $-1.884$ & $-0.583$ & 0 (all components) \\
+Quadrupole $Q_{zz}$, measured (e\,\AA$^2$) & $-1.78$ & $-0.580$ & --- \\
+Octupole & 0 & 0 & $O_{xyz}=0.0598$~e\,\AA$^3$ \\
+Hexadecapole $H$ (e\,\AA$^4$) & $-1.267$ & $-0.0882$ & nonzero \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Binding-site symmetry}
+\label{subsec:binding-site-sym}
+
+\guide{Determine the electric field and its spatial derivatives at the molecular center for each site. Explain the role of inversion and cubic symmetry. Identify the first potentially relevant higher-order derivatives when lower-order contributions vanish.}
+
+Differentiating the field of one ion at $\bm R$ with the product rule gives the field gradient
+\begin{equation}
+\frac{\partial E_j}{\partial x_i}=ks\left[\frac{\delta_{ij}}{|\bm r-\bm R|^3}-\frac{3(x_i-R_i)(x_j-R_j)}{|\bm r-\bm R|^5}\right],
+\label{eq:gradient}
+\end{equation}
+whose trace is zero, as Gauss's law requires away from the ion.
+
+\paragraph{One ion.} With $\bm R=d\,\hat{\bm z}$, at the centre
+\begin{equation}
+\bm E(\bm 0)=-\frac{ke}{d^2}\,\hat{\bm z},\qquad \frac{\partial E_j}{\partial x_i}\bigg|_{\bm 0}=\frac{ke}{d^3}\,\mathrm{diag}(1,1,-2),
+\label{eq:oneion}
+\end{equation}
+which at $d=3.5$~\AA\ means $|\bm E|=1.175$~V/\AA\ and $ke/d^3=0.336$~V/\AA$^2$. This site has no inversion centre, so all higher derivatives of $V$ are nonzero as well.
+
+\paragraph{Two ions: the role of inversion.} This site is unchanged by inversion, so its potential is even, $V(-\bm r)=V(\bm r)$. An even function has zero odd derivatives at the origin, just as $\cos x$ has zero slope at $x=0$. The field and the third derivatives of $V$ therefore vanish, while the gradients of the two ions add:
+\begin{equation}
+\bm E(\bm 0)=0,\qquad \frac{\partial E_j}{\partial x_i}\bigg|_{\bm 0}=\frac{ke}{d^3}\,\mathrm{diag}(2,2,-4).
+\label{eq:twoions}
+\end{equation}
+This is twice the one-ion gradient, with $\partial E_z/\partial z=-4ke/d^3$ as in the proposal.
+
+\paragraph{Cube: the role of cubic symmetry.} Inversion again removes the field and all odd derivatives. The cube also has every symmetry of $T_d$, so the argument that made methane's quadrupole zero makes the gradient proportional to $\delta_{ij}$, and its zero trace makes it vanish. The first nonzero derivatives of $V$ at the centre are the \emph{fourth}, so every molecule in the cube interacts through its hexadecapole, and its energy falls off as $d^{-5}$.
+
+\paragraph{Predictions.} Methane needs third derivatives of $V$ for its octupole. These exist at one ion, giving a $d^{-4}$ law, but vanish at the other two sites, where the hexadecapole leads ($d^{-5}$). Table~\ref{tab:sites} collects the leading term and decay law for every molecule at every site. Section~\ref{sec:results} tests these predictions.
+
+\begin{table}[!htbp]
+\centering
+\caption{The field and its derivatives at the molecular centre, and the predicted leading interaction with its decay law. $\partial\partial E$ stands for the second derivatives of the field, which are the third derivatives of $V$.}
+\label{tab:sites}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Site & Group & $\bm E(\bm 0)$ & $\partial_iE_j(\bm 0)$ & $\partial\partial E(\bm 0)$ & \CO, \NN\ lead with & \CH\ leads with \\
+\midrule
+One ion & $C_{\infty v}$ & $-\dfrac{ke}{d^2}\hat{\bm z}$ & $\dfrac{ke}{d^3}\mathrm{diag}(1,1,-2)$ & $\neq0$ & quadrupole, $d^{-3}$ & octupole, $d^{-4}$ \\[2ex]
+Two ions & $D_{\infty h}$ & 0 & $\dfrac{ke}{d^3}\mathrm{diag}(2,2,-4)$ & 0 & quadrupole, $d^{-3}$ & hexadecapole, $d^{-5}$ \\[2ex]
+Cube & $O_h$ & 0 & 0 & 0 & hexadecapole, $d^{-5}$ & hexadecapole, $d^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Results and Physical Interpretation}
+\label{sec:results}
+
+\guide{Include labeled energy-versus-distance and energy-versus-orientation plots. Compare the molecules within each site and the sites for each molecule. Use consistent units and explain the physical origin of attraction, repulsion and orientation preferences. Discuss agreement and disagreement with your prior predictions.}
+
+All energies in this section are exact sums of Eq.~\eqref{eq:U}, computed in Python with NumPy~\cite{harris2020numpy} and plotted with Matplotlib~\cite{hunter2007matplotlib}; the multipole expansion is used only to interpret them. The code passes 21 automated checks, including the hand values of Sec.~\ref{subsec:verify}, the symmetry zeros of Sec.~\ref{subsec:sym-pred}, traceless field gradients (Gauss's law), and a field equal to the numerical derivative of the potential.
+
+\subsection{Verification of the preliminary calculation}
+\label{subsec:verify}
+
+\guide{Taking numbers from your slides, please check, if true. For \CO--Na$^+$, use $q_{\mathrm C}=+0.70e$, $q_{\mathrm O}=-0.35e$, C--O distance $1.16\,\mathrm{\AA}$ and Na$^+$--C distance $3.5\,\mathrm{\AA}$. Draw end-on and side-on configurations and independently calculate the energies. The preliminary proposal reports approximately $-0.36$ eV and $+0.15$ eV, respectively. Verify these values; if they disagree, explain the discrepancy.}
+
+Figure~\ref{fig:verify} shows \CO\ next to one Na$^+$ ion, $3.50$~\AA\ from the carbon. End-on, the ion is $3.50$~\AA\ from the carbon and $3.50\mp1.16=2.34$ and $4.66$~\AA\ from the two oxygens. Side-on, it is $3.50$~\AA\ from the carbon and $\sqrt{3.50^2+1.16^2}=3.687$~\AA\ from each oxygen. With $ke^2=14.3996$~eV\,\AA, Eq.~\eqref{eq:U} gives
+\begin{align}
+U_{\text{end-on}}&=14.3996\left(\frac{-0.35}{2.34}+\frac{0.70}{3.50}+\frac{-0.35}{4.66}\right)\mathrm{eV}=14.3996\times(-0.024680)~\mathrm{eV}=-0.3554~\mathrm{eV},\label{eq:endon}\\
+U_{\text{side-on}}&=14.3996\left(\frac{0.70}{3.50}-2\times\frac{0.35}{3.687}\right)\mathrm{eV}=14.3996\times0.010155~\mathrm{eV}=+0.1462~\mathrm{eV}.\label{eq:sideon}
+\end{align}
+Both agree with the proposal ($\approx-0.36$ and $+0.15$~eV), and the code reproduces them to $10^{-15}$~eV. End-on, the charge closest to the cation is a negative oxygen, so attraction wins; side-on, the closest charge is the positive carbon, so repulsion wins. A cation therefore turns \CO\ end-on, as its negative quadrupole ($Q_{zz}<0$: negative ends, positive middle) predicts. The dipole--quadrupole formula~\eqref{eq:Umult} gives $-0.316$ and $+0.158$~eV: the right signs and the right ratio, but 11\% and 8\% away from the exact values (Sec.~\ref{subsec:comp-multipole}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_verification.pdf}
+\caption{\CO\ next to a Na$^+$ ion at $3.50$~\AA\ from the carbon: (a) end-on, (b) side-on. Distances are from the ion to each charge; the energies are Eqs.~\eqref{eq:endon} and~\eqref{eq:sideon}.}
+\label{fig:verify}
+\end{figure}
+
+\subsection{Distance and orientation dependence}
+\label{subsec:dist-orientation}
+\guide{Compute the exact fixed-charge interaction energy for all three molecules at all three sites. Vary separation and orientation systematically. For methane, define the rotation axis or orientation path explicitly. Document parameters, units, algorithms and sampling. Do the calculations/plots/verifications as you proposed. }
+
+\paragraph{Method.} Each molecule is oriented by rotating its charges about the axis $\hat{\bm u}$ of Sec.~\ref{subsec:electro-bind} (Rodrigues' rotation formula), and its energy is then summed with Eq.~\eqref{eq:U}. We scanned the orientation at $d=3.5$~\AA\ ($\theta$ or $\varphi$ from 0 to $180^\circ$ in $1^\circ$ steps; Fig.~\ref{fig:orientation}). We also scanned the distance from 3 to 10~\AA\ in steps of $0.05$~\AA, recording at each $d$ the lowest energy along the orientation path, which is the orientation the molecule would adopt at zero temperature (Fig.~\ref{fig:distance}a--c). Decay laws were fitted on log--log axes for $d>15$~\AA, using 40 distances between 4 and 40~\AA\ (Fig.~\ref{fig:distance}d--f). As a check, $20\,000$ random orientations at every site never gave an energy more than $10^{-4}$~eV below the path minimum.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4_orientation.pdf}
+\caption{Interaction energy versus orientation at $d=3.5$~\AA. Top (a--c): \CO\ and \NN\ versus $\theta$. $\theta=0^\circ$ and $180^\circ$ is end-on at the one- and two-ion sites and points at cube faces; dotted lines mark $\theta=54.7^\circ$ and $125.3^\circ$ (cube body diagonals) and $90^\circ$ (side-on; cube edges). Bottom (d--f): \CH\ versus $\varphi$, in meV. $\varphi=0$ and $109.5^\circ$ are vertex-on, $54.7^\circ$ edge-on and $180^\circ$ face-on (dotted lines at $54.7^\circ$ and $109.5^\circ$).}
+\label{fig:orientation}
+\end{figure}
+
+\paragraph{Orientation of \CO\ and \NN.} At one ion both molecules are lowest end-on, highest side-on, and cross zero close to $54.7^\circ$ (Fig.~\ref{fig:orientation}a). This shape follows from Eq.~\eqref{eq:Umult}. A linear molecule along a unit vector $\hat{\bm n}$ has the quadrupole $Q_{ij}=\frac12Q_{zz}(3n_in_j-\delta_{ij})$; inserting it and the gradient of Eq.~\eqref{eq:oneion} into Eq.~\eqref{eq:Umult} gives
+\begin{equation}
+U_2(\theta)=\frac{ke^2\,Q_{zz}}{2d^3}\,P_2(\cos\theta),\qquad P_2(\cos\theta)=\frac{3\cos^2\theta-1}{2},
+\label{eq:P2}
+\end{equation}
+with $Q_{zz}$ in e\,\AA$^2$ and $\theta$ the angle between the molecular axis and the direction to the ion. $P_2$ equals $1$ end-on, $-\frac12$ side-on and zero at $54.7^\circ$. Since $Q_{zz}<0$, the energy is negative end-on and positive side-on; for \CO\ at $3.5$~\AA, Eq.~\eqref{eq:P2} gives the $-0.316$ and $+0.158$~eV quoted above. The depth of the curve is proportional to $Q_{zz}$, so \NN, whose quadrupole is 3.2 times smaller, follows the same curve about 3.5 times less deep (Sec.~\ref{subsec:sym-results}). Between two ions the gradient doubles, so the curve keeps its shape and is twice as deep (Fig.~\ref{fig:orientation}b). This doubling is in fact exact at every angle and distance: a molecule with a centre of inversion looks the same from $+\bm R$ and from $-\bm R$, so both ions contribute equally.
+
+In the cube the gradient vanishes and the much weaker hexadecapole interaction takes over (Fig.~\ref{fig:orientation}c). \CO\ is lowest ($-0.084$~eV) along a body diagonal, where each oxygen points straight at a corner ion only $2.34$~\AA\ away, and highest ($+0.101$~eV) along a cube axis, where each oxygen faces the empty centre of a face. \NN\ follows the same pattern, about 16 times weaker.
+
+\paragraph{Orientation of \CH.} Methane's energies are more than twenty times smaller, so Fig.~\ref{fig:orientation}(d--f) shows them in meV. At one ion the energy varies from $+19.5$~meV vertex-on to $-13.9$~meV face-on. This is the octupole pattern. A C--H bond pointing at the cation puts a positive hydrogen closest to it, which repels it. A face of three hydrogens leaves the negative carbon exposed, which attracts it. Between two ions, a vertex towards one ion means a face towards the other, so the two octupole contributions cancel (the third derivatives of $V$ vanish, Sec.~\ref{subsec:binding-site-sym}). The remaining hexadecapole interaction is lowest edge-on, at $-6.8$~meV. In the cube the energy stays between $+22.2$ and $-8.1$~meV.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_distance.pdf}
+\caption{(a--c) Lowest interaction energy along the orientation path versus ion--centre distance $d$. (d--f) Its magnitude on log--log axes from 4 to 40~\AA; the legend gives the slope fitted for $d>15$~\AA\ (compare Table~\ref{tab:exponents}).}
+\label{fig:distance}
+\end{figure}
+
+\paragraph{Distance.} All energies weaken with distance (Fig.~\ref{fig:distance}a--c). At the one- and two-ion sites \CO\ binds most strongly, then \NN, then \CH, at every distance; in the cube the order is \CO, \CH, \NN. On log--log axes a power law $|U|\propto d^{-n}$ is a straight line with slope $-n$ (Fig.~\ref{fig:distance}d--f). All curves become straight at large $d$, and their fitted slopes confirm every prediction of Table~\ref{tab:sites} (Table~\ref{tab:exponents}): $-3$ for the quadrupole, $-4$ for the octupole and $-5$ for the hexadecapole.
+
+\begin{table}[!htbp]
+\centering
+\caption{Decay exponents of the energy: predicted from symmetry (Table~\ref{tab:sites}) and fitted to the exact energies for $d>15$~\AA\ (Fig.~\ref{fig:distance}d--f).}
+\label{tab:exponents}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\CO} & \multicolumn{2}{c}{\NN} & \multicolumn{2}{c}{\CH} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Site & predicted & fitted & predicted & fitted & predicted & fitted \\
+\midrule
+One ion & $-3$ & $-3.00$ & $-3$ & $-3.00$ & $-4$ & $-3.98$ \\
+Two ions & $-3$ & $-3.00$ & $-3$ & $-3.00$ & $-5$ & $-5.00$ \\
+Cube & $-5$ & $-5.01$ & $-5$ & $-5.00$ & $-5$ & $-4.99$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which site prefers \CO\ the most?} Table~\ref{tab:energies} lists the lowest energies at $d=3.5$~\AA. A difference is large when it is many times the thermal energy, $k_BT=0.0257$~eV at 298~K.
+\begin{itemize}
+\item \emph{One ion:} \CO\ binds 3.5 times more strongly than \NN\ and 26 times more strongly than \CH. The \CO--\CH\ difference is $0.34$~eV, or $13\,k_BT$.
+\item \emph{Two ions:} the \CO\ and \NN\ energies double exactly, while methane's is halved because its octupole contributions cancel. The \CO--\CH\ difference rises to $0.70$~eV ($27\,k_BT$), a ratio of 105.
+\item \emph{Cube:} without a field gradient, \CO\ binds four times more weakly than at one ion, and the \CO--\CH\ difference shrinks to $0.076$~eV ($3\,k_BT$). \CO\ is still held 10 times more strongly than \CH. \NN\ now falls below \CH, because its short bond gives it a small hexadecapole.
+\end{itemize}
+The site midway between two ions is therefore the most selective for \CO, which answers the specific question of the proposal.
+
+\paragraph{The predictions.} H1 is confirmed: \CO\ binds most strongly at every site and distance, although in the cube this is due to its hexadecapole, not its quadrupole. H2 is confirmed. H3 is only partly correct: the cube is the least selective site, but it still prefers \CO\ tenfold. The prediction looked only at the vanishing field and gradient, and overlooked the hexadecapole interaction that cubic symmetry still allows.
+
+\begin{table}[!htbp]
+\centering
+\caption{Lowest interaction energy (eV) at $d=3.5$~\AA, with the preferred orientation below each value, the energy differences from \CO\ (eV), and the ratio of the \CO\ and \CH\ energies. For comparison, $k_BT=0.0257$~eV at 298~K.}
+\label{tab:energies}
+\begin{tabular}{lcccccc}
+\toprule
+Site & \CO & \NN & \CH & $U_{\NN}-U_{\CO}$ & $U_{\CH}-U_{\CO}$ & $U_{\CO}/U_{\CH}$ \\
+\midrule
+One ion & $-0.355$ & $-0.100$ & $-0.0139$ & $0.255$ & $0.341$ & 26 \\
+ & \footnotesize end-on & \footnotesize end-on & \footnotesize face-on & & & \\[3pt]
+Two ions & $-0.711$ & $-0.201$ & $-0.0068$ & $0.510$ & $0.704$ & 105 \\
+ & \footnotesize end-on & \footnotesize end-on & \footnotesize edge-on & & & \\[3pt]
+Cube & $-0.0844$ & $-0.0052$ & $-0.0081$ & $0.079$ & $0.076$ & 10 \\
+ & \footnotesize body diagonal & \footnotesize body diagonal & \footnotesize $\varphi\approx164^\circ$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with multipole predictions}
+\label{subsec:comp-multipole}
+\guide{Compare the exact point-charge results with the dipole--quadrupole approximation. Examine the large-distance limit and the range over which the approximation is reliable. Where the leading terms vanish, discuss higher-order contributions rather than interpreting a zero truncated energy as an exact result.}
+
+The dipole--quadrupole formula~\eqref{eq:Umult} keeps only the first two terms of the series~\eqref{eq:legendre}. For an end-on linear molecule its error can be found exactly. With end charges $q_e$ at $\pm z_0$, $-2q_e$ at the centre, and one ion at distance $d$ on the axis, the exact energy is, writing $u=z_0/d$,
+\begin{equation}
+U_{\mathrm{exact}}=ke^2q_e\left(\frac1{d-z_0}+\frac1{d+z_0}-\frac2d\right)=\frac{2ke^2q_e}{d}\,\frac{u^2}{1-u^2},
+\label{eq:exactend}
+\end{equation}
+because the first two fractions add up to $2d/(d^2-z_0^2)$. Equation~\eqref{eq:P2} at $\theta=0$, with $Q_{zz}=4q_ez_0^2$, gives $U_{\mathrm{mp}}=(2ke^2q_e/d)\,u^2$. The ratio of the two is $1-u^2$, so the relative error is exactly
+\begin{equation}
+\frac{U_{\mathrm{exact}}-U_{\mathrm{mp}}}{U_{\mathrm{exact}}}=u^2=\Big(\frac{z_0}{d}\Big)^2 .
+\label{eq:error}
+\end{equation}
+The error is second order in $z_0/d$ because the molecule's inversion symmetry removes the octupole term; the first term left out is the hexadecapole. The same holds at the two-ion site, where both energies double. For \CO\ the error is 11\% at 3.5~\AA\ and 1.3\% at 10~\AA, and for \NN\ 2.5\% and 0.3\% (Fig.~\ref{fig:multipole}b). As $d$ grows the error goes to zero, and the formula is within 10\% for $d>3.16\,z_0$ and within 1\% for $d>10\,z_0$.
+
+For \CH\ at every site, and for every molecule in the cube, the dipole and quadrupole terms vanish and Eq.~\eqref{eq:Umult} gives exactly zero. The exact energies are not zero, for example $+0.101$~eV for \CO\ facing a cube face and $+0.019$~eV for vertex-on \CH\ at one ion (Fig.~\ref{fig:multipole}a,c). These zeros are artefacts of truncating the series, not results. The energy comes from the first term that symmetry allows, the octupole or the hexadecapole, as the fitted exponents of Table~\ref{tab:exponents} confirm.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_multipole.pdf}
+\caption{Exact energies compared with the dipole--quadrupole formula~\eqref{eq:Umult}. (a) One ion: exact energies (solid) and Eq.~\eqref{eq:Umult} (dashed) for end-on \CO\ and \NN\ and for vertex-on \CH, for which Eq.~\eqref{eq:Umult} gives zero. (b) Relative error of Eq.~\eqref{eq:Umult} for end-on \CO\ and \NN\ at the one-ion (circles) and two-ion (crosses) sites; the lines are $(z_0/d)^2$, Eq.~\eqref{eq:error}. (c) Cube, where Eq.~\eqref{eq:Umult} gives zero: exact energies of \CO\ and \NN\ along a body diagonal and of \CH\ at $\varphi=0$, with a dotted line proportional to $d^{-5}$ for comparison.}
+\label{fig:multipole}
+\end{figure}
+
+\subsection{Same symmetry, different interaction energies}
+\label{subsec:sym-results}
+\guide{\CO\ and \NN\ have the same point-group symmetry. Why can their interaction energies differ? Support your explanation with your calculated charge distributions, multipole moments and interaction energies. Distinguish what symmetry determines from what it does not determine.}
+
+\CO\ and \NN\ share the point group $D_{\infty h}$. Symmetry therefore gives them the same kind of quadrupole (one number, $Q_{zz}$), the same $P_2(\cos\theta)$ orientation dependence and end-on preference, the same decay laws, and the same exact doubling between one and two ions (Fig.~\ref{fig:orientation}a--c).
+
+What symmetry does not fix is the size. $Q_{zz}=4q_ez_0^2$ is $4(-0.35)(1.16)^2=-1.884$~e\,\AA$^2$ for \CO\ and $4(-0.482)(0.55)^2=-0.583$~e\,\AA$^2$ for \NN. The end charges of \NN\ are larger, but those of \CO\ sit more than twice as far from the centre, and $z_0$ enters squared, giving a ratio of $3.23$. The end-on energy ratio at 3.5~\AA\ is slightly larger, $3.54$, because the longer \CO\ gains more from the higher multipoles: the factor $1/(1-u^2)$ in Eq.~\eqref{eq:exactend} is $1.12$ for \CO\ but only $1.03$ for \NN. In the cube the relevant moment is $H=2q_ez_0^4$, with $z_0$ to the fourth power, and its ratio of $14.4$ is close to the energy ratio of 16. The measured quadrupoles give a similar ratio, $3.07$, so the difference is a real property of the molecules. Symmetry does not fix the sign either: both molecules have negative ends ($Q_{zz}<0$), which is why they turn end-on, whereas a $D_{\infty h}$ molecule with positive ends would lie side-on.
+
+
+\section{Limitations}
+\label{sec:limitations}
+
+\guide{Discuss fixed partial charges, neglected polarization, higher multipoles, short-range interactions and idealized binding sites. Explain why electrostatic interaction energy alone does not establish experimental adsorption selectivity. State where your conclusions are valid.}
+
+\paragraph{Fixed partial charges.} Partial charges depend on the model. TraPPE was fitted to phase equilibria~\cite{potoff2001trappe}, yet it reproduces the measured quadrupoles of \CO\ and \NN\ to 6\% and 0.5\%. The methane octupole is only a third to a half of the reference values. Since methane energies scale with $q_{\mathrm H}$, a more realistic model would roughly triple them, to $-0.041$, $-0.020$ and $-0.024$~eV at the three sites. These are still far weaker than those of \CO, so the conclusions stand.
+
+\paragraph{Neglected polarization.} The field of a cation also induces a dipole $\alpha\bm E$ in the molecule, which adds the always-attractive energy $-\frac12\alpha E^2$. With $\alpha=4\pi\varepsilon_0\alpha'$ and $E=ke/d^2$ at one ion, this is $-\frac12\alpha'ke^2/d^4$. The measured polarizability volumes, $\alpha'=2.507$, $1.710$ and $2.448$~\AA$^3$~\cite{olney1997,cccbdb_polarizability}, give $-0.120$, $-0.082$ and $-0.117$~eV at $3.5$~\AA. These are comparable to the fixed-charge energies but nearly equal for \CO\ and \CH, so the \CO--\CH\ difference stays at $0.34$~eV. At the two-ion and cube sites $\bm E(\bm 0)=0$, so this leading induction term vanishes.
+
+\paragraph{Higher multipoles.} All results use the exact sum~\eqref{eq:U}, so they include every multipole order of the model; the truncated formula affects only the interpretation (Sec.~\ref{subsec:comp-multipole}). Real molecules, however, have higher moments that a few point charges only approximate.
+
+\paragraph{Short-range interactions.} Pauli repulsion, dispersion and charge transfer arise when electron clouds overlap, and the model leaves them out. Without repulsion nothing stops the molecule from collapsing onto the ion, which is why the scans stop at $d=3$~\AA\ and why absolute energies near $3.5$~\AA\ depend on the model.
+
+\paragraph{Idealised sites and selectivity.} Real cations have a finite size and are screened by a framework that carries balancing charge, and pores are not perfect cubes. Measured selectivity also depends on free energies (including the rotational freedom that an end-on \CO\ loses), on the number of sites, on temperature and pressure, and on every interaction above. A Boltzmann factor $e^{\Delta U/k_BT}$ built from Table~\ref{tab:energies} is only a rough indicator. These results rank the \emph{electrostatic} preference of idealised sites; they do not predict measured selectivities.
+
+\paragraph{Validity.} The model holds for a single rigid molecule with fixed charges at an isolated site, in classical electrostatics, for $3\lesssim d\lesssim10$~\AA. Which interactions are allowed, how they scale, and where they cancel or double follow from symmetry alone, so these conclusions hold for any charges with the same symmetries. The numerical energies depend on the charge models.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\guide{Answer your original scientific question using your own quantitative results. What did molecular symmetry explain? What additional physical information was necessary? Avoid introducing new results.}
+
+Symmetry decides which multipole interactions exist and how fast they fall off with distance; the charges decide how strong they are. Molecular symmetry removes the dipole of all three molecules and the quadrupole of methane. \CO\ and \NN\ therefore bind through a single quadrupole number, with a $P_2(\cos\theta)$ orientation dependence and an end-on preference, while methane binds only weakly through its octupole. Site symmetry does the rest. Inversion at the two-ion site removes the field and all odd derivatives of the potential but doubles the gradient, and cubic symmetry also removes the gradient, leaving only hexadecapole interactions. Every predicted decay law was found, with fitted exponents of $-3.00$, $-3.98$ and $-5.00$.
+
+Within this model the site midway between two ions is the most selective for \CO\ over \CH: $0.70$~eV and a ratio of 105 at $d=3.5$~\AA, against $0.34$~eV and 26 at a single ion. This confirms H1 and H2. The cube is the least selective site, but it still prefers \CO\ tenfold, which corrects H3. What symmetry could not supply were the sizes and signs: the longer \CO\ has a quadrupole 3.2 times and a hexadecapole 14 times that of \NN, and both molecules have negative quadrupoles. Finally, the dipole--quadrupole formula is accurate to $(z_0/d)^2$ for linear molecules; where symmetry makes its terms vanish, the series must be continued to the next allowed term rather than read as zero.
+
+
+\section*{Documentation and Reproducibility}
+\guide{Provide a repository link or organized source-file archive containing the manuscript, parameter tables, analytical calculations, code, figures and instructions for reproducing the results. Cite all external sources.}
+
+The manuscript source, code, data and figures are available at
+\begin{center}\url{https://github.com/Aadarss/symmetry-co2-capture}\end{center}
+The repository contains:
+\begin{itemize}
+\item the charge models and sites (\texttt{models.py}), the rotations (\texttt{geometry.py}), and the potential, field, gradient, moments and exact and multipole energies (\texttt{electrostatics.py});
+\item the scans (\texttt{scan\_orientation.py}, \texttt{scan\_distance.py}, \texttt{compare\_multipole.py}) and the symmetry check (\texttt{symmetry\_check.py});
+\item the figure script (\texttt{paper\_figures.py}), the 21 automated checks (\texttt{tests/}), the computed numbers (\texttt{results/}), and the source of this article (\texttt{paper/}).
+\end{itemize}
+The parameters are those of Table~\ref{tab:models}, and the analytical calculations are those of Secs.~\ref{sec:theo-form} and~\ref{sec:results}. To reproduce the results with Python~3, NumPy and Matplotlib, install \texttt{requirements.txt}, run \texttt{python -m pytest}, and then run each script as listed in the repository's \texttt{README.md}; \texttt{paper\_figures.py} turns the results into the article's figures. All external sources are cited in the text and listed below.
+
+
+
+\bibliography{references}
+\bibliographystyle{unsrt}
+
+
+
+
+\ifguidance
+\clearpage
+\fi % \fi added: without it, the file stops compiling when \guidancefalse is set
+
+\end{document}
